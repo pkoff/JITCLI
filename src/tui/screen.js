@@ -27,7 +27,7 @@ export class Screen {
   start({ onKey, onResize }) {
     if (this.active) return;
     if (!this.stdin.isTTY || !this.stdout.isTTY) {
-      throw new Error('JobInTerminal needs an interactive terminal (TTY).');
+      throw new Error('JITCLI needs an interactive terminal (TTY).');
     }
     this.active = true;
 

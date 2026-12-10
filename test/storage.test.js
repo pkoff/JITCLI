@@ -3,24 +3,24 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { getPaths, readJson, writeJson } from '../src/store.js';
+import { getPaths, migrateLegacy, readJson, writeJson } from '../src/store.js';
 import { normalizeConfig, DEFAULT_CONFIG } from '../src/config.js';
 import { Tracker } from '../src/tracker.js';
 import { FileCache } from '../src/cache.js';
 import { JOBS } from './helpers.js';
 
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'jit-store-'));
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'jitcli-store-'));
 
 test('paths: linux XDG, windows APPDATA, env overrides', () => {
   const linux = getPaths({ XDG_CONFIG_HOME: '/x/c', XDG_DATA_HOME: '/x/d', XDG_CACHE_HOME: '/x/k' }, 'linux', '/home/u');
-  assert.equal(linux.configFile, path.join('/x/c', 'jobinterminal', 'config.json'));
-  assert.equal(linux.dataFile, path.join('/x/d', 'jobinterminal', 'tracker.json'));
+  assert.equal(linux.configFile, path.join('/x/c', 'jitcli', 'config.json'));
+  assert.equal(linux.dataFile, path.join('/x/d', 'jitcli', 'tracker.json'));
   const fallback = getPaths({}, 'linux', '/home/u');
-  assert.equal(fallback.configDir, path.join('/home/u', '.config', 'jobinterminal'));
+  assert.equal(fallback.configDir, path.join('/home/u', '.config', 'jitcli'));
   const win = getPaths({ APPDATA: 'C:\\R', LOCALAPPDATA: 'C:\\L' }, 'win32', 'C:\\Users\\u');
-  assert.ok(win.configDir.includes('JobInTerminal'));
+  assert.ok(win.configDir.includes('JITCLI'));
   assert.ok(win.cacheDir.includes('cache'));
-  assert.equal(getPaths({ JIT_CONFIG_DIR: '/o' }, 'linux', '/h').configDir, '/o');
+  assert.equal(getPaths({ JITCLI_CONFIG_DIR: '/o' }, 'linux', '/h').configDir, '/o');
 });
 
 test('writeJson/readJson roundtrip, missing and corrupt files', () => {
@@ -67,4 +67,17 @@ test('file cache respects ttl', () => {
   now = 5000;
   assert.equal(cache.get('k', 500), null);
   assert.deepEqual(cache.get('k', Infinity).value, [1, 2]);
+});
+
+test('migrateLegacy moves old jobinterminal folders to jitcli and never overwrites', () => {
+  const base = tmp();
+  const env = { XDG_CONFIG_HOME: path.join(base, 'c'), XDG_DATA_HOME: path.join(base, 'd'), XDG_CACHE_HOME: path.join(base, 'k') };
+  fs.mkdirSync(path.join(env.XDG_DATA_HOME, 'jobinterminal'), { recursive: true });
+  fs.writeFileSync(path.join(env.XDG_DATA_HOME, 'jobinterminal', 'tracker.json'), '[]');
+  fs.mkdirSync(path.join(env.XDG_CONFIG_HOME, 'jobinterminal'), { recursive: true });
+  fs.mkdirSync(path.join(env.XDG_CONFIG_HOME, 'jitcli'), { recursive: true });
+  const moved = migrateLegacy(env, 'linux', '/h');
+  assert.equal(moved.length, 1);
+  assert.ok(fs.existsSync(path.join(env.XDG_DATA_HOME, 'jitcli', 'tracker.json')));
+  assert.ok(fs.existsSync(path.join(env.XDG_CONFIG_HOME, 'jobinterminal')));
 });

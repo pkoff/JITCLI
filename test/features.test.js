@@ -22,7 +22,7 @@ const loaded = async (opts) => {
   await tick();
   return app;
 };
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'jit-feat-'));
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'jitcli-feat-'));
 
 // ---- dates -----------------------------------------------------------------
 

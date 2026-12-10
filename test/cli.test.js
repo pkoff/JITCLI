@@ -9,7 +9,7 @@ import { parseArgs } from '../src/main.js';
 import { Tracker } from '../src/tracker.js';
 import { JOBS } from './helpers.js';
 
-const bin = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'bin', 'jit.js');
+const bin = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'bin', 'jitcli.js');
 
 test('parseArgs understands the documented flags', () => {
   const a = parseArgs(['--lang', 'pt-BR', '--accent', 'magenta', '--ascii', '--no-color', '--export', 'csv', '--out', 'x.csv']);
@@ -20,9 +20,9 @@ test('parseArgs understands the documented flags', () => {
   assert.equal(parseArgs(['--wat']).unknown, '--wat');
 });
 
-test('jit --export prints the tracker as CSV / JSON and --out writes a file (no TTY needed)', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jit-cli-'));
-  const env = { ...process.env, JIT_DATA_DIR: dir, JIT_CONFIG_DIR: dir, JIT_CACHE_DIR: dir };
+test('jitcli --export prints the tracker as CSV / JSON and --out writes a file (no TTY needed)', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jitcli-cli-'));
+  const env = { ...process.env, JITCLI_DATA_DIR: dir, JITCLI_CONFIG_DIR: dir, JITCLI_CACHE_DIR: dir };
   const t = new Tracker(path.join(dir, 'tracker.json'));
   t.add(JOBS[0]);
   t.setNote(JOBS[0].id, 'hi');

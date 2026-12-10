@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { Screen } from './tui/screen.js';
 import { colorSupported } from './tui/theme.js';
 import { App } from './app.js';
-import { getPaths } from './store.js';
+import { getPaths, migrateLegacy } from './store.js';
 import { loadConfig, saveConfig, normalizeConfig } from './config.js';
 import { Tracker } from './tracker.js';
 import { FileCache } from './cache.js';
@@ -17,10 +17,10 @@ import { toCsv, toJson } from './export.js';
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const VERSION = JSON.parse(fs.readFileSync(path.join(here, '..', 'package.json'), 'utf8')).version;
 
-const HELP = `JobInTerminal (jit) v${VERSION}
+const HELP = `JITCLI v${VERSION}
 Search jobs and track applications without leaving your terminal.
 
-Usage: jit [options]
+Usage: jitcli [options]
 
 Options:
   --lang <en|pt-BR|auto>   interface language for this run
@@ -79,12 +79,13 @@ export function parseArgs(argv) {
 export async function main(argv) {
   const args = parseArgs(argv);
   if (args.unknown) {
-    console.error(`jit: unknown option "${args.unknown}"\n\n${HELP}`);
+    console.error(`jitcli: unknown option "${args.unknown}"\n\n${HELP}`);
     process.exit(2);
   }
   if (args.help) return void process.stdout.write(HELP);
   if (args.version) return void console.log(VERSION);
 
+  migrateLegacy();
   const paths = getPaths();
   if (args.paths) {
     console.log(`config  ${paths.configFile}\ntracker ${paths.dataFile}\ncache   ${paths.cacheDir}`);
@@ -93,7 +94,7 @@ export async function main(argv) {
 
   if (args.export !== undefined) {
     if (!['csv', 'json'].includes(args.export)) {
-      console.error('jit: --export needs "csv" or "json"');
+      console.error('jitcli: --export needs "csv" or "json"');
       process.exit(2);
     }
     const items = new Tracker(paths.dataFile).list();
@@ -108,11 +109,11 @@ export async function main(argv) {
   }
 
   if (Number(process.versions.node.split('.')[0]) < 20) {
-    console.error(`JobInTerminal needs Node.js 20 or newer (found ${process.versions.node}).`);
+    console.error(`JITCLI needs Node.js 20 or newer (found ${process.versions.node}).`);
     process.exit(1);
   }
   if (!process.stdin.isTTY || !process.stdout.isTTY) {
-    console.error('JobInTerminal needs an interactive terminal (TTY).');
+    console.error('JITCLI needs an interactive terminal (TTY).');
     process.exit(1);
   }
 
