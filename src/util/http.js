@@ -1,6 +1,6 @@
 // Tiny fetch wrapper: timeout, abort signal, readable errors.
 
-export const USER_AGENT = 'JobInTerminal/0.2 (+https://github.com/pkoff/JobInTerminal)';
+export const USER_AGENT = 'JITCLI/0.2 (+https://github.com/pkoff/JITCLI)';
 
 export class HttpError extends Error {
   constructor(status, statusText) {

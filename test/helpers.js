@@ -24,7 +24,7 @@ export const fakeProvider = (jobs = JOBS) => ({
 });
 
 export function makeApp({ cols = 80, rows = 24, jobs = JOBS, config = {}, color = false, openUrl = async () => true } = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jit-test-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jitcli-test-'));
   const screen = { cols, rows, ascii: false, drawn: null, start() {}, stop() {}, draw(l) { this.drawn = l; } };
   const cache = new FileCache(path.join(dir, 'cache'), { now: () => NOW });
   const provider = fakeProvider(jobs);

@@ -116,7 +116,7 @@ export class App {
 
   headerLines(cols, rows) {
     const th = this.theme;
-    const name = `JobInTerminal v${this.version}`;
+    const name = `JITCLI v${this.version}`;
     if (rows >= 24 && cols >= 30) {
       const lines = pixelLogo(th, 'M').lines.map((l) => '  ' + l);
       const last = lines.length - 1;

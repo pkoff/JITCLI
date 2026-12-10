@@ -1,11 +1,11 @@
 {
-  "name": "jobinterminal",
+  "name": "jitcli",
   "version": "0.2.0",
-  "description": "JobInTerminal (JIT): a minimal, borderless terminal UI to search jobs and track applications.",
+  "description": "JITCLI: a minimal, borderless terminal UI to search jobs and track applications.",
   "type": "module",
   "bin": {
-    "jit": "bin/jit.js",
-    "jobinterminal": "bin/jit.js"
+    "jitcli": "bin/jitcli.js",
+    "jit": "bin/jitcli.js"
   },
   "files": [
     "bin",
@@ -17,7 +17,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "start": "node bin/jit.js",
+    "start": "node bin/jitcli.js",
     "test": "node --test"
   },
   "keywords": [
@@ -29,13 +29,13 @@
     "career"
   ],
   "license": "MIT",
-  "homepage": "https://github.com/pkoff/JobInTerminal#readme",
+  "homepage": "https://github.com/pkoff/JITCLI#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/pkoff/JobInTerminal.git"
+    "url": "git+https://github.com/pkoff/JITCLI.git"
   },
   "bugs": {
-    "url": "https://github.com/pkoff/JobInTerminal/issues"
+    "url": "https://github.com/pkoff/JITCLI/issues"
   },
   "author": "pkoff"
 }
