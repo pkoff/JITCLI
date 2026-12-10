@@ -1,4 +1,4 @@
-# Publicando o JobInTerminal no GitHub (do zero)
+# Publicando o JITCLI no GitHub (do zero)
 
 Tutorial passo a passo, pensado para Linux (Artix com Dinit; os comandos servem para qualquer distro com `pacman`, `apt` etc.).
 Tempo estimado: 20 a 30 minutos na primeira vez.
@@ -14,7 +14,7 @@ interface, que pode mudar de lugar com o tempo: se um botão tiver outro nome, p
 3. Configurar sua identidade no git
 4. Criar uma chave SSH e cadastrá-la no GitHub
 5. Criar o repositório vazio no GitHub
-6. Preparar o projeto (trocar `OWNER`, rodar os testes)
+6. Preparar o projeto (trocar `pkoff`, rodar os testes)
 7. Primeiro commit e primeiro push
 8. Configurar a página do repositório
 9. Criar a primeira versão (tag + release)
@@ -44,7 +44,7 @@ ssh -V
 ## 2. Criar a conta
 
 1. Acesse <https://github.com/signup> e crie a conta. O **nome de usuário** vira parte do endereço
-   do projeto (`github.com/SEU-USUARIO/JobInTerminal`), então escolha com calma.
+   do projeto (`github.com/SEU-USUARIO/JITCLI`), então escolha com calma.
 2. Ative a verificação em duas etapas: *Settings → Password and authentication → Two-factor authentication*.
    Guarde os códigos de recuperação num lugar seguro.
 3. Privacidade do e-mail: em *Settings → Emails*, marque **Keep my email addresses private** e
@@ -111,7 +111,7 @@ No site: botão **+ → New repository**.
 
 | Campo | Valor |
 | --- | --- |
-| Repository name | `JobInTerminal` |
+| Repository name | `JITCLI` |
 | Description | `Minimal terminal UI to search jobs, rank them by your stacks and track applications` |
 | Public / Private | **Public** (para o AUR e o npm depois) |
 | Add a README file | **desmarcado** (o projeto já tem) |
@@ -121,37 +121,37 @@ No site: botão **+ → New repository**.
 Marcar README/licença/gitignore aqui cria um commit no GitHub que não existe no seu computador e
 atrapalha o primeiro push. Deixe tudo desmarcado.
 
-**Atalho com `gh`**, depois do passo 7 (dentro da pasta do projeto): `gh repo create JobInTerminal --public --source=. --remote=origin --push`.
+**Atalho com `gh`**, depois do passo 7 (dentro da pasta do projeto): `gh repo create JITCLI --public --source=. --remote=origin --push`.
 
 ## 6. Preparar o projeto
 
 Descompacte o pacote e entre na pasta:
 
 ```sh
-tar xzf JobInTerminal-v0.2.0.tar.gz
-cd JobInTerminal
+tar xzf JITCLI-v0.2.0.tar.gz
+cd JITCLI
 ```
 
-**Troque o marcador `OWNER` pelo seu usuário do GitHub.** Ele aparece no `README.md`, no `package.json` e em
+**Troque o marcador `pkoff` pelo seu usuário do GitHub.** Ele aparece no `README.md`, no `package.json` e em
 `src/util/http.js` (o User-Agent das requisições):
 
 ```sh
-grep -rn OWNER --exclude-dir=.git .                      # veja onde está
-sed -i 's/OWNER/SEU-USUARIO/g' README.md package.json src/util/http.js
-grep -rn OWNER --exclude-dir=.git .                      # só deve sobrar a nota no ROADMAP.md
+grep -rn pkoff --exclude-dir=.git .                      # veja onde está
+sed -i 's/pkoff/SEU-USUARIO/g' README.md package.json src/util/http.js
+grep -rn pkoff --exclude-dir=.git .                      # só deve sobrar a nota no ROADMAP.md
 ```
 
 Rode os testes e uma olhada rápida no programa:
 
 ```sh
 npm test
-node bin/jit.js
+node bin/jitcli.js
 ```
 
-Revise o `LICENSE`: a linha `Copyright (c) 2026 JobInTerminal contributors` pode virar `Copyright (c) 2026 Seu Nome`.
+Revise o `LICENSE`: a linha `Copyright (c) 2026 JITCLI contributors` pode virar `Copyright (c) 2026 Seu Nome`.
 
 **Nunca coloque no repositório:** chaves de API (Adzuna etc.), senhas, tokens. Suas chaves ficam em
-`~/.config/jobinterminal/config.json`, fora da pasta do projeto, então não vão por engano. Se um dia
+`~/.config/jitcli/config.json`, fora da pasta do projeto, então não vão por engano. Se um dia
 copiar esse arquivo para dentro do projeto, **não o envie**.
 
 ## 7. Primeiro commit e push
@@ -162,15 +162,15 @@ Dentro da pasta do projeto:
 git init -b main
 git add .
 git status            # revise a lista: não deve aparecer node_modules, .tar.gz, .zip nem arquivos seus
-git commit -m "Initial commit: JobInTerminal v0.2.0"
-git remote add origin git@github.com:SEU-USUARIO/JobInTerminal.git
+git commit -m "Initial commit: JITCLI v0.2.0"
+git remote add origin git@github.com:SEU-USUARIO/JITCLI.git
 git push -u origin main
 ```
 
 Se pedir a passphrase da chave, digite. Atualize a página do repositório no GitHub: os arquivos devem
 aparecer e o `README.md` é exibido na página inicial.
 
-Se você prefere HTTPS em vez de SSH: troque a URL por `https://github.com/SEU-USUARIO/JobInTerminal.git` e use `gh auth login`
+Se você prefere HTTPS em vez de SSH: troque a URL por `https://github.com/SEU-USUARIO/JITCLI.git` e use `gh auth login`
 (o GitHub não aceita mais a senha da conta no `git push`; é preciso token ou `gh`).
 
 ## 8. Configurar a página do repositório
@@ -189,7 +189,7 @@ No site, na página do projeto:
 Versões usam [SemVer](https://semver.org/lang/pt-BR/): `v0.2.0`. O número precisa bater com o `version` do `package.json`.
 
 ```sh
-git tag -a v0.2.0 -m "JobInTerminal 0.2.0"
+git tag -a v0.2.0 -m "JITCLI 0.2.0"
 git push origin v0.2.0
 ```
 
@@ -268,7 +268,7 @@ se o job do Windows falhar, isso é informação útil, porque o JIT ainda não 
 | Sintoma | Causa e solução |
 | --- | --- |
 | `Permission denied (publickey)` | A chave não está no agente ou não foi cadastrada. Rode `ssh-add -l`; se vazio, `ssh-add ~/.ssh/id_ed25519`. Confirme a chave pública em *Settings → SSH keys* e teste `ssh -T git@github.com` |
-| `remote: Repository not found` | Usuário ou nome do repositório errado na URL. Veja com `git remote -v` e corrija com `git remote set-url origin git@github.com:SEU-USUARIO/JobInTerminal.git` |
+| `remote: Repository not found` | Usuário ou nome do repositório errado na URL. Veja com `git remote -v` e corrija com `git remote set-url origin git@github.com:SEU-USUARIO/JITCLI.git` |
 | `! [rejected] main -> main (fetch first)` ou `non-fast-forward` | O repositório foi criado com README/licença. Opção simples: apague o repositório no site (*Settings → Danger zone*) e crie vazio; ou `git pull --rebase origin main --allow-unrelated-histories` e tente o push de novo |
 | `GH007: Your push would publish a private email address` | Você ligou o bloqueio do passo 2 mas o git usa seu e-mail real. Use o e-mail `noreply` (passo 3) e corrija o último commit com `git commit --amend --reset-author --no-edit` |
 | `fatal: not a git repository` | Você não está dentro da pasta do projeto, ou falta o `git init` |
@@ -280,6 +280,6 @@ se o job do Windows falhar, isso é informação útil, porque o JIT ainda não 
 
 Com o repositório publicado:
 
-1. Troque também o `OWNER` do `PKGBUILD` quando ele existir (Parte 4 do `ROADMAP.md`)
-2. Monte o `PKGBUILD` do `jobinterminal-git`, teste com `makepkg -si` no Artix e só então publique no AUR
-3. Publique no npm (`npm publish`) depois de conferir se o nome `jobinterminal` está livre: `npm view jobinterminal`
+1. Troque também o `pkoff` do `PKGBUILD` quando ele existir (Parte 4 do `ROADMAP.md`)
+2. Monte o `PKGBUILD` do `jitcli-git`, teste com `makepkg -si` no Artix e só então publique no AUR
+3. Publique no npm (`npm publish`) depois de conferir se o nome `jitcli` está livre: `npm view jitcli`

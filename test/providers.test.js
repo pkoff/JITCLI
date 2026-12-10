@@ -62,7 +62,7 @@ test('getJson surfaces HTTP errors and describeError is friendly', async () => {
 });
 
 test('search service: cache hit, then stale fallback when the provider fails', async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jit-search-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jitcli-search-'));
   let now = 1_000_000;
   const svc = new SearchService({ cache: new FileCache(dir, { now: () => now }), now: () => now });
   let calls = 0;

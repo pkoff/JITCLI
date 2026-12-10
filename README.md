@@ -1,8 +1,8 @@
-# JobInTerminal (JIT)
+# JITCLI
 
 Search remote jobs, rank them by your stacks and track every application without leaving the terminal.
 
-JIT is a minimal TUI: no boxes around content, no inverted bars, no heavy libraries. Just text,
+JITCLI is a minimal TUI: no boxes around content, no inverted bars, no heavy libraries. Just text,
 `bold`, `dim` and one accent color that follows your terminal theme. The logo is a shell prompt
 that spells the name: `❯ JIT▂`.
 
@@ -27,7 +27,7 @@ Jobs ranked by your stacks (`For you`):
 
 ```
   ▀█▄     ██ ██ ▀██▀
-  ▄█▀   ▀▄█▀ ██  ██  ▄▄▄                                                  JobInTerminal v0.1.0
+  ▄█▀   ▀▄█▀ ██  ██  ▄▄▄                                                         JITCLI v0.1.0
   ────────────────────────────────────────────────────────────────────────────────────────────
 
   ▌ Search            ❯ Search jobs, a stack or a company…
@@ -43,7 +43,7 @@ Tracker with notes and interview dates:
 
 ```
   ▀█▄     ██ ██ ▀██▀
-  ▄█▀   ▀▄█▀ ██  ██  ▄▄▄                                                  JobInTerminal v0.1.0
+  ▄█▀   ▀▄█▀ ██  ██  ▄▄▄                                                         JITCLI v0.1.0
   ────────────────────────────────────────────────────────────────────────────────────────────
 
     Search            Tracker (3)
@@ -64,7 +64,7 @@ Tracker with notes and interview dates:
   how strongly they mention them (title > tags > description)
 - **Tracker**: `saved → applied → interview → offer / rejected`, with notes and interview dates;
   the launch screen reminds you of your next interview
-- **Export** the tracker to CSV or JSON (`jit --export csv`)
+- **Export** the tracker to CSV or JSON (`jitcli --export csv`)
 - Offline friendly: results are cached and shown again if the network is down
 - English interface by default, Brazilian Portuguese available (`pt-BR`)
 - Opens job links in your default browser
@@ -84,10 +84,10 @@ Tracker with notes and interview dates:
 From source (works everywhere):
 
 ```sh
-git clone https://github.com/pkoff/JobInTerminal.git
-cd JobInTerminal
-node bin/jit.js          # run directly
-npm link                 # optional: installs the `jit` and `jobinterminal` commands
+git clone https://github.com/pkoff/JITCLI.git
+cd JITCLI
+node bin/jitcli.js          # run directly
+npm link                 # optional: installs the `jitcli` command (and `jit` as a short alias)
 ```
 
 Packages for the AUR and npm are planned (see [ROADMAP.md](ROADMAP.md)).
@@ -95,12 +95,12 @@ Packages for the AUR and npm are planned (see [ROADMAP.md](ROADMAP.md)).
 ## Usage
 
 ```sh
-jit                      # start the app
-jit --lang pt-BR         # Portuguese for this run
-jit --accent magenta     # another accent color for this run
-jit --ascii              # plain ASCII glyphs
-jit --export csv > jobs.csv      # tracker as CSV (or json); add --out file to write a file
-jit --paths              # show where config, data and cache live
+jitcli                      # start the app
+jitcli --lang pt-BR         # Portuguese for this run
+jitcli --accent magenta     # another accent color for this run
+jitcli --ascii              # plain ASCII glyphs
+jitcli --export csv > jobs.csv      # tracker as CSV (or json); add --out file to write a file
+jitcli --paths              # show where config, data and cache live
 ```
 
 On start JIT shows the launch screen and does **not** touch the network until you ask: type a
@@ -162,21 +162,21 @@ Everything can be changed in the **Config** tab and is saved instantly. The file
 Named colors and palette numbers are *palette* colors, which is what lets terminal theming tools
 recolor JIT. `#rrggbb` pins an exact color instead.
 
-Locations (run `jit --paths` to print them):
+Locations (run `jitcli --paths` to print them):
 
 | | Linux | Windows |
 | --- | --- | --- |
-| config | `~/.config/jobinterminal/config.json` | `%APPDATA%\JobInTerminal\config.json` |
-| tracker | `~/.local/share/jobinterminal/tracker.json` | `%LOCALAPPDATA%\JobInTerminal\data\tracker.json` |
-| cache | `~/.cache/jobinterminal/` | `%LOCALAPPDATA%\JobInTerminal\cache\` |
+| config | `~/.config/jitcli/config.json` | `%APPDATA%\JITCLI\config.json` |
+| tracker | `~/.local/share/jitcli/tracker.json` | `%LOCALAPPDATA%\JITCLI\data\tracker.json` |
+| cache | `~/.cache/jitcli/` | `%LOCALAPPDATA%\JITCLI\cache\` |
 
-`XDG_*` variables are honored on Linux. `JIT_CONFIG_DIR`, `JIT_DATA_DIR` and `JIT_CACHE_DIR` override any location.
+`XDG_*` variables are honored on Linux. `JITCLI_CONFIG_DIR`, `JITCLI_DATA_DIR` and `JITCLI_CACHE_DIR` override any location.
 
 ## Development
 
 ```sh
 npm test                 # node:test, no dependencies to install
-node bin/jit.js
+node bin/jitcli.js
 ```
 
 Design rules (please keep them when contributing):

@@ -1,4 +1,4 @@
-# JobInTerminal (JIT) — Roadmap e status
+# JITCLI — Roadmap e status
 
 > Documento vivo. Quem terminar uma tarefa marca o `[x]`, anota no **Log** (no fim) e atualiza o **Status atual**.
 > Escrito em português porque é o documento de trabalho do autor; o README é em inglês (público do GitHub).
@@ -29,7 +29,7 @@
 - Escopo: busca **+ tracker** de candidaturas
 - Armazenamento: JSON em pastas padrão (XDG no Linux, `%APPDATA%`/`%LOCALAPPDATA%` no Windows)
 - Idioma: **inglês por padrão**, `pt-BR` opcional (`auto` lê o `LANG`)
-- Licença MIT; AUR começando por `jobinterminal-git`
+- Licença MIT; AUR começando por `jitcli-git`
 - Logo: um **prompt de shell que soletra o nome**, `❯ JIT▂`, desenhado com pixels de meio bloco (`▀ ▄ █`). Chevron e cursor em bloco usam a cor de destaque; as letras usam a cor de texto do próprio terminal com degradê de negrito → normal → dim. Três tamanhos: L (tela inicial), M (cabeçalho, 24+ linhas) e `❯ JIT▂` de uma linha. **Decisão do autor:** a logo não pode lembrar a do TORLINK (sem raio, sem degradê roxo)
 - Layout: tela inicial centralizada (logo, tagline, campo de busca, atalhos) ao abrir e quando não há resultados; depois, cabeçalho com logo + régua, **sidebar** (Search / Tracker / Config) à esquerda e conteúdo à direita; abaixo de 64 colunas a sidebar vira uma linha de abas
 - Ao abrir, **nenhuma busca é feita**: `enter` busca o digitado, `tab` explora as vagas mais recentes, `ctrl+t` abre o tracker
@@ -39,7 +39,7 @@
 ## Mapa do código
 
 ```
-bin/jit.js              ponto de entrada (só chama src/main.js)
+bin/jitcli.js              ponto de entrada (só chama src/main.js)
 src/main.js             argumentos da CLI, monta tudo e inicia o App
 src/app.js              estado, despacho de teclas, composição do quadro (render é puro, testável sem TTY)
 src/tui/ansi.js         sequências ANSI, largura, truncate/pad/fit, wrap, clip, fitHints, asciiize
@@ -92,7 +92,7 @@ export default {
 - [x] Motor TUI: alt screen, cursor oculto, raw mode, quadro em um único write, restauração segura (exit, sinais, exceção)
 - [x] Parser de teclas (setas, PgUp/PgDn, Home/End, Tab/Shift+Tab, ctrl, unicode)
 - [x] Tema: bold/dim/acento, `NO_COLOR`, modo `--ascii`
-- [x] Logo compacto (`JIT`) e grande (`jit` com pingos coloridos)
+- [x] Logo compacto (`JIT`) e grande (`jitcli` com pingos coloridos)
 - [x] i18n: inglês (padrão) e pt-BR, plural simples, `auto`
 - [x] Provider Remotive + cache em arquivo + fallback offline
 - [x] Telas: busca (input inline com `/`), detalhes com scroll, ajuda, tracker (status, filtro, remover), config
@@ -116,18 +116,18 @@ export default {
 
 Marque conforme for testando e anote problemas no Log.
 
-- [x] `node bin/jit.js` abre em tela cheia e sai limpo (autor: "rodou de boa")
+- [x] `node bin/jitcli.js` abre em tela cheia e sai limpo (autor: "rodou de boa")
 - [ ] A busca traz vagas reais do Remotive (**o formato da API foi escrito pela documentação pública, sem teste ao vivo**; se falhar, ver `src/providers/remotive.js`)
 - [ ] Setas, `j/k`, `enter`, `s`, `o` (abre o navegador), `/`, `r`, `?`, `tab`
 - [ ] A cor de destaque e os pingos da logo acompanham o tema do terminal (teste com seu sistema de cores por wallpaper); anotar qual slot da paleta fica melhor
 - [ ] Redimensionar a janela não quebra o layout
 - [ ] Sem rede: aparece a mensagem de erro; com cache antigo, mostra "offline, showing cache"
-- [ ] `jit --lang pt-BR` e troca de idioma na aba config
+- [ ] `jitcli --lang pt-BR` e troca de idioma na aba config
 - [ ] Fonte/terminal usado (kitty, foot, alacritty...) renderiza `›`, `·`, `…` e `•` bem
 - [ ] Arbeitnow e Remote OK trazem vagas (se algum campo vier diferente, ajustar `normalize` em `src/providers/<id>.js`)
 - [ ] Adzuna com chaves reais: busca funciona e o guia (Config → `t`) está claro
 - [ ] Stacks: adicionar `rust, linux` e usar `f`/`ctrl+f` traz resultados coerentes
-- [ ] Notas (`n`) e entrevista (`i`) persistem; `jit --export csv` abre bem no LibreOffice
+- [ ] Notas (`n`) e entrevista (`i`) persistem; `jitcli --export csv` abre bem no LibreOffice
 - [ ] A logo nova (`❯ JIT▂`) agrada; cores seguem o tema do wallpaper
 - [ ] (quando possível) Windows Terminal: abrir, buscar, abrir link, salvar no tracker
 
@@ -139,7 +139,7 @@ Marque conforme for testando e anote problemas no Log.
 - [x] Notas e entrevista (com "em 3d") na tela de detalhes
 - [x] Tela inicial lembra a **próxima entrevista**
 - [x] `x` marca como recusada (lista e detalhes)
-- [x] Exportar: `jit --export csv|json [--out arquivo]`
+- [x] Exportar: `jitcli --export csv|json [--out arquivo]`
 - [x] Testes
 - [ ] (ideia) exportar também de dentro do app; lembrete quando a entrevista for hoje
 
@@ -167,12 +167,12 @@ Marque conforme for testando e anote problemas no Log.
 ## Parte 4 — Empacotamento e CI
 
 - [x] Tutorial de GitHub do zero: `docs/GITHUB.md` (conta, SSH, repositório, push, tag/release, rotina, CI opcional, problemas comuns)
-- [ ] Trocar `OWNER` pelo usuário real do GitHub (`README.md`, `package.json`, `src/util/http.js`; o PKGBUILD quando existir) — comando pronto no tutorial
+- [ ] Trocar `pkoff` pelo usuário real do GitHub (`README.md`, `package.json`, `src/util/http.js`; o PKGBUILD quando existir) — comando pronto no tutorial
 - [ ] GitHub Actions: `npm test` em Linux e Windows, Node 20 e 22
-- [ ] `npm publish` (conferir se o nome `jobinterminal` está livre) e tags de versão
-- [ ] `PKGBUILD` do `jobinterminal-git`, testado no Artix com `makepkg -si` e `namcap`
-- [ ] Verificar conflito do binário `jit` nos repositórios/AUR (`pacman -F /usr/bin/jit`); manter `jobinterminal` como alias
-- [ ] Conta no AUR, chave SSH, publicar `jobinterminal-git`; depois `jobinterminal` estável a partir de uma tag
+- [ ] `npm publish` (conferir se o nome `jitcli` está livre) e tags de versão
+- [ ] `PKGBUILD` do `jitcli-git`, testado no Artix com `makepkg -si` e `namcap`
+- [x] Conflito de nome: o comando `jit` já existe no AUR (`jit-cli`, Jira), então o projeto virou `jitcli`; `jit` fica só como atalho via `npm link`, fora do pacote do AUR
+- [ ] Conta no AUR, chave SSH, publicar `jitcli-git`; depois `jitcli` estável a partir de uma tag
 - [ ] Manifest do Scoop (Windows) e instruções de instalação no README
 - [ ] Nota: o Dinit não interfere em nada (é um app de terminal, não um serviço)
 
@@ -197,7 +197,7 @@ Marque conforme for testando e anote problemas no Log.
 
 ## Log
 
-- **Tutorial do GitHub** — adicionado `docs/GITHUB.md`; `package.json` ganhou `repository`/`bugs`/`homepage` com o marcador `OWNER`.
+- **Tutorial do GitHub** — adicionado `docs/GITHUB.md`; `package.json` ganhou `repository`/`bugs`/`homepage` com o marcador `pkoff`.
 - **Partes 2 e 3 + logo nova (v0.2.0)** — logo original em forma de prompt (sem raio); notas, entrevistas, próxima entrevista na tela inicial, exportação CSV/JSON; stacks e *For you*; fontes Arbeitnow, Remote OK e Adzuna com busca em várias fontes; guia da Adzuna dentro do app; aba Stacks; teclas 1-4. Removido o recurso `spark`. 73 testes. APIs ainda sem teste ao vivo.
 - **Parte 1.1** — visual refeito a pedido do autor (referência: prints do TORLINK): logo em pixels com degradê, tela inicial, sidebar, rodapé colorido. Removida a busca automática ao abrir. Stacks adicionadas ao roadmap (Parte 3). 50 testes passando.
 - **Parte 1** — projeto criado do zero: motor TUI, tema/logo, i18n, Remotive, telas, tracker básico, config, testes e docs. Testado só em ambiente sem rede (APIs não verificadas ao vivo) e sem Windows.
