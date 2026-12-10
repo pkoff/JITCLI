@@ -1,0 +1,41 @@
+{
+  "name": "jobinterminal",
+  "version": "0.2.0",
+  "description": "JobInTerminal (JIT): a minimal, borderless terminal UI to search jobs and track applications.",
+  "type": "module",
+  "bin": {
+    "jit": "bin/jit.js",
+    "jobinterminal": "bin/jit.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node bin/jit.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "jobs",
+    "tui",
+    "terminal",
+    "cli",
+    "job-search",
+    "career"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/pkoff/JobInTerminal#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pkoff/JobInTerminal.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pkoff/JobInTerminal/issues"
+  },
+  "author": "pkoff"
+}
